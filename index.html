@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MAMACOTENNO — Clipes de LoL e coaching 1x1 de top lane</title>
+    <meta name="description" content="Clipes de League of Legends da top lane, mono Darius, e coaching 1x1 de Darius e Illaoi para quem está começando no topo. Contato por DM no Instagram ou TikTok." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eceef1;
+        --bg-2: #e0e3e8;
+        --panel: #f7f8fa;
+        --ink: #14161a;
+        --ink-2: #4a4f58;
+        --line: #c9ced6;
+        --red: #b3122e;
+        --red-strong: #8f0e24;
+        --red-ink: #ffffff;
+        --gold: #8a6414;
+        --hero-bg: #14161a;
+        --hero-ink: #f4f5f7;
+        --hero-ink-2: #b9bec8;
+        --shadow: 0 18px 40px rgba(20, 22, 26, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e0f12;
+          --bg-2: #15171c;
+          --panel: #191c22;
+          --ink: #f0f1f4;
+          --ink-2: #a7adb9;
+          --line: #2b2f38;
+          --red: #e01e3c;
+          --red-strong: #f03a55;
+          --gold: #d9a441;
+          --hero-bg: #0a0b0e;
+          --shadow: 0 18px 40px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+      h1, h2, h3, .display {
+        font-family: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: .01em;
+        line-height: .95;
+        margin: 0;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--hero-bg);
+        color: var(--hero-ink);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 0 100%);
+        padding: clamp(40px, 7vw, 72px) 0 clamp(58px, 8vw, 84px);
+      }
+      .hero::before {
+        content: "";
+        position: absolute; inset: 0;
+        background:
+          linear-gradient(112deg, transparent 58%, rgba(224, 30, 60, .20) 58.2%, rgba(224, 30, 60, .20) 72%, transparent 72.2%),
+          linear-gradient(112deg, transparent 74%, rgba(224, 30, 60, .38) 74.2%, rgba(224, 30, 60, .38) 76.5%, transparent 76.7%),
+          radial-gradient(720px 420px at 88% -10%, rgba(224, 30, 60, .28), transparent 65%);
+        pointer-events: none;
+      }
+      .hero .wrap { position: relative; }
+      .hero-tag {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--hero-ink-2);
+      }
+      .hero-tag::before { content: ""; width: 34px; height: 3px; background: var(--red); }
+      .hero h1 {
+        font-size: clamp(42px, 10.5vw, 124px);
+        font-weight: 800;
+        margin-top: 14px;
+        overflow-wrap: anywhere;
+      }
+      .hero h1 .accent { color: var(--red); }
+      .hero-sub {
+        margin: 18px 0 0;
+        font-size: clamp(19px, 2.6vw, 24px);
+        font-weight: 500;
+        color: var(--hero-ink-2);
+        max-width: 34em;
+      }
+      .hero-sub strong { color: var(--hero-ink); }
+      .socials {
+        display: flex; flex-wrap: wrap; gap: 12px;
+        margin-top: 34px;
+      }
+      .social-btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        min-height: 52px;
+        padding: 12px 20px;
+        border: 1.5px solid rgba(244, 245, 247, .35);
+        color: var(--hero-ink);
+        text-decoration: none;
+        font-weight: 700; font-size: 16px;
+        clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+        transition: background .15s ease, border-color .15s ease, transform .15s ease;
+      }
+      .social-btn svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+      .social-btn small { display: block; font-weight: 500; font-size: 13.5px; color: var(--hero-ink-2); line-height: 1.2; }
+      .social-btn:hover, .social-btn:focus-visible { background: rgba(244, 245, 247, .10); border-color: rgba(244, 245, 247, .7); }
+      .social-btn.primary { background: var(--red); border-color: var(--red); color: var(--red-ink); }
+      .social-btn.primary small { color: rgba(255, 255, 255, .82); }
+      .social-btn.primary:hover, .social-btn.primary:focus-visible { background: var(--red-strong); }
+
+      .stats-band {
+        margin-top: clamp(40px, 6vw, 56px);
+        border-block: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .stats { display: flex; flex-wrap: wrap; margin: 0; }
+      .stats div { padding: 20px 32px 20px 0; margin-right: 32px; }
+      .stats dt {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(30px, 4.5vw, 42px); font-weight: 700; line-height: 1;
+        text-transform: uppercase;
+      }
+      .stats dd { margin: 6px 0 0; color: var(--ink-2); font-size: 14.5px; max-width: 16em; }
+
+      /* ---------- Sections ---------- */
+      section { padding: clamp(48px, 8vw, 84px) 0 0; }
+      .videos { padding-top: clamp(30px, 5vw, 48px); }
+      .sec-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 8px; }
+      .sec-head h2 { font-size: clamp(38px, 6vw, 58px); font-weight: 700; }
+      .sec-head .rule { flex: 1; min-width: 60px; height: 3px; background: var(--red); align-self: center; }
+      .sec-lead { color: var(--ink-2); max-width: 46em; margin: 0 0 30px; font-size: 18px; }
+
+      /* ---------- Clips ---------- */
+      .clips {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 900px;
+        margin-inline: auto;
+      }
+      .clip {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .clip .frame {
+        position: relative;
+        aspect-ratio: 9 / 16;
+        background: #101216;
+        overflow: hidden;
+      }
+      .clip iframe {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        border: 0;
+      }
+      .clip .poster-link {
+        position: absolute; inset: 0;
+        display: block;
+        text-decoration: none;
+      }
+      .clip .poster-link img {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .clip .poster-link::after {
+        content: "";
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(10, 11, 14, .38), transparent 26%, transparent 62%, rgba(10, 11, 14, .55));
+      }
+      .clip .poster-chip {
+        position: absolute; z-index: 1;
+        top: 14px; left: 14px;
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 7px 12px;
+        background: rgba(10, 11, 14, .72);
+        color: #f4f5f7;
+        font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+      }
+      .clip .poster-chip svg { width: 16px; height: 16px; fill: currentColor; }
+      .clip .poster-play {
+        position: absolute; z-index: 1;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 76px; height: 76px;
+        border-radius: 50%;
+        background: var(--red);
+        display: grid; place-items: center;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+        transition: transform .15s ease, background .15s ease;
+      }
+      .clip .poster-play svg { width: 30px; height: 30px; fill: #fff; margin-left: 4px; }
+      .clip .poster-link:hover .poster-play,
+      .clip .poster-link:focus-visible .poster-play {
+        background: var(--red-strong);
+        transform: translate(-50%, -50%) scale(1.07);
+      }
+      .clip .poster-link:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+      .clip .poster-btn {
+        width: 100%; height: 100%;
+        border: 0; padding: 0; margin: 0;
+        background: none;
+        font: inherit; text-align: left;
+        cursor: pointer;
+      }
+      .clip .poster-cta {
+        position: absolute; z-index: 1;
+        left: 16px; right: 16px; bottom: 14px;
+        color: #f4f5f7;
+        font-weight: 700; font-size: 16px;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      }
+      .clip .poster-cta .arrow { color: var(--red-strong); font-size: 22px; line-height: 1; }
+      .clip .meta { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .clip .platform {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+        color: var(--red-strong);
+      }
+      .clip .platform svg { width: 16px; height: 16px; fill: currentColor; }
+      .clip h3 { font-size: 25px; font-weight: 700; }
+      .clip p { margin: 0; color: var(--ink-2); font-size: 15px; flex: 1; }
+      .clip .watch {
+        margin-top: 10px;
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 40px;
+        font-weight: 700; color: var(--red-strong);
+        text-decoration: none;
+      }
+      .clip .watch:hover, .clip .watch:focus-visible { text-decoration: underline; }
+      .clip .watch svg { width: 18px; height: 18px; fill: currentColor; }
+
+      /* ---------- Clipes principais ---------- */
+      .featured {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 900px;
+        margin-inline: auto;
+      }
+      .clip.main-clip { border: 2px solid var(--red); }
+      .clip.main-clip h3 { font-size: 32px; }
+      .clip .frame video {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        background: #101216;
+      }
+      .clip .duration {
+        margin-left: auto;
+        font-weight: 700; font-size: 13px; letter-spacing: .08em;
+        color: var(--ink-2);
+      }
+      .sub-head {
+        font-size: clamp(28px, 4vw, 36px); font-weight: 700;
+        margin: clamp(40px, 6vw, 56px) 0 22px;
+      }
+
+      /* ---------- Pool ---------- */
+      .pool { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+      .pool span {
+        padding: 9px 16px;
+        border: 1.5px solid var(--line);
+        background: var(--panel);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 20px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em;
+        clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      }
+      .pool span.main { background: var(--red); border-color: var(--red); color: var(--red-ink); }
+
+      /* ---------- Coaching ---------- */
+      .coach {
+        margin-top: clamp(56px, 9vw, 96px);
+        background: var(--hero-bg);
+        color: var(--hero-ink);
+        clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%);
+        padding: clamp(76px, 10vw, 110px) 0 clamp(52px, 8vw, 80px);
+        position: relative;
+        overflow: hidden;
+      }
+      .coach::before {
+        content: "";
+        position: absolute; inset: 0;
+        background: radial-gradient(680px 420px at 6% 110%, rgba(224, 30, 60, .24), transparent 65%);
+        pointer-events: none;
+      }
+      .coach .wrap { position: relative; }
+      .coach h2 { font-size: clamp(42px, 7vw, 68px); font-weight: 800; }
+      .coach h2 .accent { color: var(--red); }
+      .coach .lead { color: var(--hero-ink-2); font-size: 19px; max-width: 44em; margin: 16px 0 0; }
+      .coach .lead strong { color: var(--hero-ink); }
+      .coach-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 34px;
+        margin-top: 46px;
+      }
+      .coach-grid h3 {
+        font-size: 26px; font-weight: 700;
+        padding-bottom: 10px;
+        border-bottom: 3px solid var(--red);
+        margin-bottom: 16px;
+      }
+      .coach-grid ul { margin: 0; padding: 0; list-style: none; }
+      .coach-grid li {
+        padding: 9px 0 9px 26px;
+        position: relative;
+        color: var(--hero-ink-2);
+        border-bottom: 1px solid rgba(244, 245, 247, .12);
+      }
+      .coach-grid li:last-child { border-bottom: 0; }
+      .coach-grid li::before {
+        content: "";
+        position: absolute; left: 2px; top: 19px;
+        width: 12px; height: 3px; background: var(--red);
+      }
+      .coach-grid li strong { color: var(--hero-ink); font-weight: 600; }
+      .honest {
+        margin-top: 44px;
+        border: 1.5px solid rgba(244, 245, 247, .28);
+        padding: 24px 26px;
+        max-width: 62em;
+      }
+      .honest h3 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+      .honest p { margin: 0; color: var(--hero-ink-2); }
+      .honest p strong { color: var(--hero-ink); }
+      .price-row {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 22px 34px;
+        margin-top: 40px;
+      }
+      .price .label {
+        font-size: 13.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--hero-ink-2);
+      }
+      .price .value {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(40px, 6vw, 56px); font-weight: 800; line-height: 1.05;
+        text-transform: uppercase;
+      }
+      .price .note { color: var(--hero-ink-2); font-size: 15px; max-width: 24em; }
+
+      /* ---------- Contact ---------- */
+      .contact { padding-bottom: clamp(56px, 9vw, 90px); }
+      .dm-box {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        padding: clamp(24px, 4vw, 38px);
+        display: grid;
+        grid-template-columns: 1.2fr .8fr;
+        gap: 34px;
+        align-items: center;
+      }
+      .dm-box h3 { font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+      .dm-box p { margin: 0; color: var(--ink-2); }
+      .msg-template {
+        margin-top: 18px;
+        background: var(--bg-2);
+        border: 1px dashed var(--line);
+        padding: 16px 18px;
+        font-size: 16px;
+      }
+      .copy-btn {
+        margin-top: 14px;
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 48px;
+        padding: 11px 22px;
+        background: var(--ink);
+        color: var(--bg);
+        border: 0;
+        font: inherit; font-weight: 700; font-size: 16px;
+        cursor: pointer;
+        clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+      }
+      .copy-btn:hover, .copy-btn:focus-visible { background: var(--red); color: var(--red-ink); }
+      .copy-btn svg { width: 18px; height: 18px; fill: currentColor; }
+      .dm-links { display: flex; flex-direction: column; gap: 12px; }
+      .dm-link {
+        display: flex; align-items: center; gap: 14px;
+        min-height: 60px;
+        padding: 12px 18px;
+        border: 1.5px solid var(--line);
+        text-decoration: none;
+        font-weight: 700; font-size: 17px;
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .dm-link svg { width: 24px; height: 24px; flex: none; fill: currentColor; }
+      .dm-link small { display: block; font-weight: 500; font-size: 14px; color: var(--ink-2); }
+      .dm-link:hover, .dm-link:focus-visible { border-color: var(--red); background: var(--bg-2); }
+      .dm-link .arrow { margin-left: auto; color: var(--red-strong); font-size: 22px; line-height: 1; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0 calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        color: var(--ink-2);
+        font-size: 14.5px;
+      }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+      footer .brand {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 20px; font-weight: 700; text-transform: uppercase; color: var(--ink);
+      }
+
+      @media (max-width: 980px) {
+        .clips, .featured { grid-template-columns: 1fr; }
+        .clip { width: 100%; max-width: 440px; margin-inline: auto; }
+        .coach-grid { grid-template-columns: 1fr; gap: 30px; }
+        .dm-box { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 540px) {
+        .wrap { width: calc(100% - 32px); }
+        .social-btn { flex: 1 1 42%; padding: 10px 14px; }
+        .stats div { padding-right: 18px; margin-right: 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="hero-tag">League of Legends · Top lane</p>
+        <h1>Mama<span class="accent">cotenno</span></h1>
+        <p class="hero-sub">
+          Clipes de League of Legends direto da top lane — <strong>mono Darius</strong>,
+          com foco também em Illaoi.
+        </p>
+
+        <nav class="socials" aria-label="Redes sociais">
+          <a class="social-btn primary" href="https://www.youtube.com/@MAMACOTENNO" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+            <span>YouTube<small>@MAMACOTENNO — os clipes completos</small></span>
+          </a>
+          <a class="social-btn" href="https://www.tiktok.com/@hilquias.belli3" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.8a4.8 4.8 0 0 1-3.5-4.1V1h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V8.4a6.3 6.3 0 1 0 5.4 6.3V8.1a8 8 0 0 0 4.6 1.4V6.1c-.4 0-.8-.1-1.1-.3Z"/></svg>
+            <span>TikTok<small>@hilquias.belli3</small></span>
+          </a>
+          <a class="social-btn" href="https://www.instagram.com/hilquias908/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9Zm0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm7.9-10.4a1.4 1.4 0 1 1-1.4-1.4 1.4 1.4 0 0 1 1.4 1.4Z"/></svg>
+            <span>Instagram<small>@hilquias908</small></span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="videos" aria-labelledby="clipes-titulo">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="clipes-titulo">Assiste os clipes</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lead">
+            Os dois principais logo de cara, tocando aqui mesmo na página.
+            Embaixo, mais clipes do YouTube e do Instagram — cada um com a capa do seu campeão.
+          </p>
+
+          <div class="featured">
+            <article class="clip main-clip">
+              <div class="frame">
+                <video src="assets/darius-domina.mp4" poster="assets/thumb-darius-domina.webp" controls preload="none" playsinline aria-label="Darius domina — double kill e ACE na team fight"></video>
+              </div>
+              <div class="meta">
+                <span class="platform">
+                  Clipe principal
+                  <span class="duration">0:27</span>
+                </span>
+                <h3>Darius domina</h3>
+                <p>Double kill e ACE no meio da team fight. Tu terias entrado no meio de todo mundo ou recuado?</p>
+              </div>
+            </article>
+
+            <article class="clip main-clip">
+              <div class="frame">
+                <video src="assets/pyke-de-novo.mp4" poster="assets/thumb-pyke.webp" controls preload="none" playsinline aria-label="Pyke de novo — quadra kill de Pyke"></video>
+              </div>
+              <div class="meta">
+                <span class="platform">
+                  Clipe principal
+                  <span class="duration">0:22</span>
+                </span>
+                <h3>Pyke de novo</h3>
+                <p>Quadra kill de Pyke. Qual ult foi a mais bonita?</p>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="sub-head">Também nas redes</h3>
+
+          <div class="clips">
+            <article class="clip">
+              <div class="frame">
+                <button class="poster-link poster-btn" type="button" data-yt="dvWFAX4MZDs" aria-label="Assistir Caitlyn invencível aqui na página">
+                  <img src="assets/thumb-caitlyn.webp" alt="Arte da Caitlyn mirando o rifle hextech, capa do vídeo Caitlyn invencível" loading="lazy" />
+                  <span class="poster-chip">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                    YouTube
+                  </span>
+                  <span class="poster-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                  <span class="poster-cta">Assistir aqui <span class="arrow" aria-hidden="true">→</span></span>
+                </button>
+              </div>
+              <div class="meta">
+                <span class="platform">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                  YouTube
+                </span>
+                <h3>Caitlyn invencível</h3>
+                <p>849 views na noite de 19/12/2026.</p>
+                <a class="watch" href="https://youtube.com/shorts/dvWFAX4MZDs" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                  Assistir no YouTube
+                </a>
+              </div>
+            </article>
+
+
+            <article class="clip">
+              <div class="frame">
+                <a class="poster-link" href="https://www.instagram.com/reel/DhEHBsru-IB/" target="_blank" rel="noopener" aria-label="Assistir Triple kill de Darius no Instagram">
+                  <img src="assets/thumb-darius-triple.webp" alt="Arte do Darius girando o machado em chamas, capa do vídeo Triple kill de Darius" loading="lazy" />
+                  <span class="poster-chip">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9Zm0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm7.9-10.4a1.4 1.4 0 1 1-1.4-1.4 1.4 1.4 0 0 1 1.4 1.4Z"/></svg>
+                    Instagram
+                  </span>
+                  <span class="poster-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                  <span class="poster-cta">Assistir no Instagram <span class="arrow" aria-hidden="true">→</span></span>
+                </a>
+              </div>
+              <div class="meta">
+                <span class="platform">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9Zm0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm7.9-10.4a1.4 1.4 0 1 1-1.4-1.4 1.4 1.4 0 0 1 1.4 1.4Z"/></svg>
+                  Instagram
+                </span>
+                <h3>Triple kill de Darius</h3>
+                <p>O machado cantando na top lane.</p>
+                <a class="watch" href="https://www.instagram.com/reel/DhEHBsru-IB/" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9Zm0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm7.9-10.4a1.4 1.4 0 1 1-1.4-1.4 1.4 1.4 0 0 1 1.4 1.4Z"/></svg>
+                  Assistir no Instagram
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="stats-band">
+        <div class="wrap">
+          <dl class="stats">
+            <div>
+              <dt>Platina 4</dt>
+              <dd>pico de elo na solo queue</dd>
+            </div>
+            <div>
+              <dt>Top 700</dt>
+              <dd>de Illaoi no Brasil</dd>
+            </div>
+            <div>
+              <dt>Mono Darius</dt>
+              <dd>subindo de novo, um machado de cada vez</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <section class="coach" aria-labelledby="coach-titulo">
+        <div class="wrap">
+          <h2 id="coach-titulo">Coaching 1x1 <span class="accent">de top lane</span></h2>
+          <p class="lead">
+            Aula individual, ao vivo comigo, focada em <strong>Darius e Illaoi</strong> para quem
+            está começando no topo ou travado nos elos iniciais. Sem curso gravado genérico:
+            a gente olha o <strong>seu</strong> jogo e corrige o que está te segurando.
+          </p>
+
+          <div class="coach-grid">
+            <div>
+              <h3>Para quem é</h3>
+              <ul>
+                <li>Quem está <strong>começando na top lane</strong> e não sabe por onde ir</li>
+                <li>Quem quer aprender <strong>Darius ou Illaoi</strong> do zero</li>
+                <li>Quem perde a lane e <strong>não entende o porquê</strong></li>
+                <li>Quem quer um plano claro em vez de vídeo solto no YouTube</li>
+              </ul>
+            </div>
+            <div>
+              <h3>O que a gente trabalha</h3>
+              <ul>
+                <li><strong>Lane phase:</strong> troca, wave e quando all-inar</li>
+                <li><strong>Matchups</strong> que mais aparecem no seu elo</li>
+                <li><strong>Runas e build</strong> pensadas para a partida, não receita pronta</li>
+                <li><strong>Split push e team fight:</strong> onde estar depois da lane</li>
+                <li>Revisão dos <strong>seus replays</strong>, erro por erro</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Como funciona</h3>
+              <ul>
+                <li>Você chama na <strong>DM do Instagram ou do TikTok</strong></li>
+                <li>A gente combina <strong>dia, horário e formato</strong> da sessão</li>
+                <li>Aula <strong>1x1, ao vivo</strong>, no seu ritmo e nas suas dúvidas</li>
+                <li>Você sai com <strong>pontos concretos</strong> para treinar nos próximos jogos</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="honest">
+            <h3>Sem vender ilusão</h3>
+            <p>
+              Não sou pro player nem Challenger, e não vou prometer elo para ninguém.
+              Meu pico foi <strong>Platina 4</strong>, fui <strong>top 700 de Illaoi no Brasil</strong>
+              e hoje estou subindo de novo como mono Darius. O que eu ofereço é a experiência
+              prática de quem joga essa lane, explicada de forma direta para quem
+              está começando — se isso é o que você procura, chama na DM.
+            </p>
+          </div>
+
+          <div class="price-row">
+            <div class="price">
+              <p class="label">Investimento</p>
+              <p class="value">R$ 30</p>
+            </div>
+            <p class="price note">
+              Por sessão individual. Chama na DM, a gente combina o horário
+              e o pagamento é por Pix antes da aula.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" aria-labelledby="contato-titulo">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="contato-titulo">Chama na DM</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lead">
+            Todo o contato é pelas redes sociais. Copia a mensagem pronta, cola na DM
+            e a gente conversa por lá.
+          </p>
+
+          <div class="dm-box">
+            <div>
+              <h3>Mensagem pronta</h3>
+              <p>É só copiar e colar na DM do Instagram ou do TikTok:</p>
+              <p class="msg-template" id="msg-template">Oi! Vi seu site e tenho interesse no coaching 1x1 de top lane (Darius/Illaoi) de R$ 30. Pode me passar como funciona e os horários?</p>
+              <button class="copy-btn" id="copy-btn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+                <span id="copy-label">Copiar mensagem</span>
+              </button>
+            </div>
+            <div class="dm-links">
+              <a class="dm-link" href="https://www.instagram.com/hilquias908/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9Zm0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm7.9-10.4a1.4 1.4 0 1 1-1.4-1.4 1.4 1.4 0 0 1 1.4 1.4Z"/></svg>
+                <span>DM no Instagram<small>@hilquias908</small></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="dm-link" href="https://www.tiktok.com/@hilquias.belli3" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.8a4.8 4.8 0 0 1-3.5-4.1V1h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V8.4a6.3 6.3 0 1 0 5.4 6.3V8.1a8 8 0 0 0 4.6 1.4V6.1c-.4 0-.8-.1-1.1-.3Z"/></svg>
+                <span>DM no TikTok<small>@hilquias.belli3</small></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="dm-link" href="https://www.youtube.com/@MAMACOTENNO" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                <span>Canal no YouTube<small>@MAMACOTENNO</small></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span class="brand">Mamacotenno</span>
+        <span>Top lane · Mono Darius · Illaoi</span>
+        <span>Site de fã, sem afiliação com a Riot Games.</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('copy-btn');
+        var label = document.getElementById('copy-label');
+        var msg = document.getElementById('msg-template').textContent.trim();
+        var timer = null;
+        function done(text) {
+          label.textContent = text;
+          clearTimeout(timer);
+          timer = setTimeout(function () { label.textContent = 'Copiar mensagem'; }, 2600);
+        }
+        btn.addEventListener('click', function () {
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = msg;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok ? 'Mensagem copiada!' : 'Segure e copie o texto acima');
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).then(function () {
+              done('Mensagem copiada!');
+            }, fallback);
+          } else {
+            fallback();
+          }
+        });
+
+        // Capa personalizada do YouTube: o player só carrega no clique.
+        var ytBtns = document.querySelectorAll('[data-yt]');
+        Array.prototype.forEach.call(ytBtns, function (b) {
+          b.addEventListener('click', function () {
+            var frame = b.parentNode;
+            var iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+            iframe.title = b.getAttribute('aria-label') || 'Vídeo no YouTube';
+            iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            iframe.setAttribute('allowfullscreen', '');
+            frame.replaceChild(iframe, b);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
