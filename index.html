@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>MAMACOTENNO — Clipes de LoL e coaching 1x1 de top lane</title>
-    <meta name="description" content="Clipes de League of Legends da top lane, mono Darius, e coaching 1x1 de Darius e Illaoi para quem está começando no topo. Contato por DM no Instagram ou TikTok." />
+    <meta name="description" content="Clipes de League of Legends da top lane, mono Darius, coaching 1x1 de Darius e Illaoi e edição e postagem de vídeos de gameplay. Contato por DM no Instagram ou TikTok." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -364,6 +364,19 @@
       }
       .price .note { color: var(--hero-ink-2); font-size: 15px; max-width: 24em; }
 
+      /* ---------- Serviços ---------- */
+      .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .service-card { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); padding: clamp(24px, 4vw, 36px); }
+      .service-card h3 { font-size: 32px; font-weight: 700; padding-bottom: 10px; border-bottom: 3px solid var(--red); margin-bottom: 14px; }
+      .service-card p { margin: 0 0 12px; color: var(--ink-2); }
+      .service-card p strong { color: var(--ink); }
+      .service-card ul { margin: 0; padding: 0; list-style: none; }
+      .service-card li { padding: 8px 0 8px 26px; position: relative; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+      .service-card li:last-child { border-bottom: 0; }
+      .service-card li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 12px; height: 3px; background: var(--red); }
+      .service-card li strong { color: var(--ink); font-weight: 600; }
+      @media (max-width: 980px) { .services-grid { grid-template-columns: 1fr; } }
+
       /* ---------- Contact ---------- */
       .contact { padding-bottom: clamp(56px, 9vw, 90px); }
       .dm-box {
@@ -620,6 +633,37 @@
         </div>
       </section>
 
+      <section class="services" aria-labelledby="servicos-titulo">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="servicos-titulo">Serviços</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <p class="sec-lead">Além dos clipes: coaching para subir na top lane e edição dos seus vídeos para as redes.</p>
+          <div class="services-grid">
+            <article class="service-card">
+              <h3>Coaching LoL 1x1</h3>
+              <p>Aula individual de <strong>top lane (Darius e Illaoi)</strong>, ao vivo, olhando o seu jogo e corrigindo o que te segura.</p>
+              <ul>
+                <li><strong>R$ 30</strong> por sessão individual, Pix antes da aula</li>
+                <li>Lane phase, matchups, runas e build da partida</li>
+                <li>Revisão dos seus replays, erro por erro</li>
+              </ul>
+            </article>
+            <article class="service-card">
+              <h3>Edição e postagem de vídeos</h3>
+              <p>Você manda a gameplay, eu <strong>edito e posto</strong> nas suas redes — o mesmo formato dos clipes deste site.</p>
+              <ul>
+                <li>Corte no formato vertical, com zoom e fundo desfocado</li>
+                <li>Música por cima do áudio do jogo, sem buraco</li>
+                <li>Postagem no <strong>TikTok, Instagram e YouTube</strong>, com título e legenda</li>
+                <li>Valor combinado na DM, conforme a quantidade de vídeos</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="contact" aria-labelledby="contato-titulo">
         <div class="wrap">
           <div class="sec-head">
@@ -635,13 +679,17 @@
             <div>
               <h3>Mensagem pronta</h3>
               <p>É só copiar e colar na DM do Instagram ou do TikTok:</p>
-              <p class="msg-template" id="msg-template">Oi! Vi seu site e tenho interesse no coaching 1x1 de top lane (Darius/Illaoi) de R$ 30. Pode me passar como funciona e os horários?</p>
+              <p class="msg-template" id="msg-template">Oi! Vi seu site e tenho interesse no coaching 1x1 de top lane (Darius/Illaoi) de R$ 30 / na edição e postagem dos meus vídeos. Pode me passar como funciona?</p>
               <button class="copy-btn" id="copy-btn" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
                 <span id="copy-label">Copiar mensagem</span>
               </button>
             </div>
             <div class="dm-links">
+              <a class="dm-link" href="https://wa.me/5547997778024?text=Oi!%20Vi%20seu%20site%20e%20tenho%20interesse%20no%20coaching%201x1%20%2F%20na%20edi%C3%A7%C3%A3o%20e%20postagem%20de%20v%C3%ADdeos." target="_blank" rel="noopener">
+                <span>WhatsApp<small>Chama direto</small></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
               <a class="dm-link" href="https://www.instagram.com/hilquias908/" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9Zm0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm7.9-10.4a1.4 1.4 0 1 1-1.4-1.4 1.4 1.4 0 0 1 1.4 1.4Z"/></svg>
                 <span>DM no Instagram<small>@hilquias908</small></span>
